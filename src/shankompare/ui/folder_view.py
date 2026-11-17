@@ -55,7 +55,7 @@ class FolderCompareView(QWidget):
     copy_paths_requested = Signal(list, str)  # (rel_paths, "left" | "right")
     refresh_requested = Signal()  # re-scan, re-checking content only for modified files
 
-    def __init__(self, parent: QWidget | None = None):
+    def __init__(self, parent: QWidget | None = None, *, sync_button: QToolButton | None = None):
         super().__init__(parent)
         self._model = FolderCompareModel(self)
         self._proxy = StatusFilterProxy(self)
@@ -107,14 +107,20 @@ class FolderCompareView(QWidget):
         self._refresh_btn.setEnabled(False)
         self._refresh_btn.clicked.connect(self.refresh_requested)
 
-        expand_btn = QPushButton("Expand all")
-        collapse_btn = QPushButton("Collapse all")
-        expand_btn.setShortcut("Ctrl+E")
-        collapse_btn.setShortcut("Ctrl+Shift+E")
-        expand_btn.setToolTip("Expand every folder (Ctrl+E)")
-        collapse_btn.setToolTip("Collapse every folder (Ctrl+Shift+E)")
-        expand_btn.clicked.connect(self._tree_expand_all)
-        collapse_btn.clicked.connect(self._tree_collapse_all)
+        tree_btn = QToolButton()
+        tree_btn.setText("Tree")
+        tree_btn.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        tree_menu = QMenu(tree_btn)
+        for label, sequence, slot in (
+            ("Expand all", "Ctrl+E", self._tree_expand_all),
+            ("Collapse all", "Ctrl+Shift+E", self._tree_collapse_all),
+        ):
+            action = tree_menu.addAction(label)
+            action.setShortcut(sequence)
+            action.setShortcutContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
+            self.addAction(action)
+            action.triggered.connect(slot)
+        tree_btn.setMenu(tree_menu)
 
         prev_btn = QPushButton("◀ Prev diff")
         next_btn = QPushButton("Next diff ▶")
@@ -152,11 +158,14 @@ class FolderCompareView(QWidget):
             shortcut.activated.connect(slot)
 
         toolbar = QHBoxLayout()
+        toolbar.addWidget(self._refresh_btn)
         toolbar.addWidget(self._filter_btn)
         toolbar.addWidget(self._select_btn)
-        toolbar.addWidget(self._refresh_btn)
-        toolbar.addWidget(expand_btn)
-        toolbar.addWidget(collapse_btn)
+        toolbar.addWidget(tree_btn)
+        if sync_button is not None:
+            toolbar.addSpacing(8)
+            toolbar.addWidget(sync_button)
+
         toolbar.addStretch(1)
         toolbar.addWidget(prev_btn)
         toolbar.addWidget(next_btn)

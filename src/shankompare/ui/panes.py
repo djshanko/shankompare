@@ -2,7 +2,15 @@
 
 from PySide6.QtCore import QRect, QSize, Qt
 from PySide6.QtGui import QColor, QFontDatabase, QPainter, QPalette, QTextCursor, QTextFormat
-from PySide6.QtWidgets import QPlainTextEdit, QTextEdit, QWidget
+from PySide6.QtWidgets import (
+    QHBoxLayout,
+    QLabel,
+    QPlainTextEdit,
+    QSizePolicy,
+    QTextEdit,
+    QVBoxLayout,
+    QWidget,
+)
 
 from shankompare.compare import BlockKind
 
@@ -28,6 +36,23 @@ _DARK = {
 
 def diff_colors() -> dict:
     return _DARK if is_dark() else _LIGHT
+
+
+def file_pane(title: QLabel, editor: QWidget, *actions: QWidget) -> QWidget:
+    """Keep the file header and its actions attached to the resizable pane."""
+    title.setTextFormat(Qt.TextFormat.PlainText)
+    title.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+    title.setToolTip(title.text())
+    header = QHBoxLayout()
+    header.addWidget(title, 1)
+    for action in actions:
+        header.addWidget(action)
+    panel = QWidget()
+    layout = QVBoxLayout(panel)
+    layout.setContentsMargins(0, 0, 0, 0)
+    layout.addLayout(header)
+    layout.addWidget(editor, 1)
+    return panel
 
 
 class _LineNumberArea(QWidget):

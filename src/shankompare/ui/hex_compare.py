@@ -21,6 +21,7 @@ from .panes import (
     DiffPane,
     current_line_selection,
     diff_colors,
+    file_pane,
     line_selection,
     link_scrollbars,
     span_selection,
@@ -56,8 +57,8 @@ class HexCompareView(QWidget):
         refresh_btn = QPushButton("Refresh")
         refresh_btn.setShortcut("F5")
         refresh_btn.setToolTip("Reload both files from disk / server (F5)")
-        prev_btn = QPushButton("◀ Prev")
-        next_btn = QPushButton("Next ▶")
+        prev_btn = QPushButton("◀ Prev diff")
+        next_btn = QPushButton("Next diff ▶")
         prev_btn.setShortcut("F7")
         next_btn.setShortcut("F8")
         prev_btn.setToolTip("Jump to the previous difference (F7)")
@@ -75,29 +76,31 @@ class HexCompareView(QWidget):
         self._left_pane.cursorPositionChanged.connect(self._push_selections)
         self._right_pane.cursorPositionChanged.connect(self._push_selections)
 
-        titles = QHBoxLayout()
-        titles.addWidget(self._left_info, 1)
-        titles.addWidget(self._right_info, 1)
-
         controls = QHBoxLayout()
+        controls.addWidget(refresh_btn)
+        controls.addSpacing(8)
         controls.addWidget(self._only_diff)
         controls.addWidget(self._context)
-        controls.addWidget(refresh_btn)
-        controls.addStretch(1)
-        controls.addWidget(self._status)
         controls.addStretch(1)
         controls.addWidget(prev_btn)
         controls.addWidget(next_btn)
 
         splitter = QSplitter(Qt.Orientation.Horizontal)
-        splitter.addWidget(self._left_pane)
-        splitter.addWidget(self._right_pane)
+        splitter.addWidget(file_pane(self._left_info, self._left_pane))
+        splitter.addWidget(file_pane(self._right_info, self._right_pane))
         splitter.setChildrenCollapsible(False)
+        splitter.setStretchFactor(0, 1)
+        splitter.setStretchFactor(1, 1)
+
+        footer = QHBoxLayout()
+        self._status.setWordWrap(True)
+        self._status.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        footer.addWidget(self._status, 1)
 
         layout = QVBoxLayout(self)
-        layout.addLayout(titles)
         layout.addLayout(controls)
         layout.addWidget(splitter, 1)
+        layout.addLayout(footer)
 
     # --- data -------------------------------------------------------------------
 

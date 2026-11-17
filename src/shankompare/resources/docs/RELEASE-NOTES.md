@@ -1,5 +1,10 @@
 # shankompare — Release Notes
 
+## Unreleased
+
+- Folder comparison settings now expand below the path pickers. The results toolbar includes Sync and a Tree menu for expanding and collapsing folders.
+- Text comparisons place copy and save controls above their destination file. Text and hex tabs share the same positions for Refresh and difference navigation.
+
 ## 0.3.6 — 2026-08-10
 
 A correctness and robustness release from a full code review: no new features, but several ways the app could mislead you, lose work, or refuse to start are gone.

@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (
     QDialog,
     QDoubleSpinBox,
     QFileDialog,
+    QGridLayout,
     QGroupBox,
     QHBoxLayout,
     QInputDialog,
@@ -355,7 +356,7 @@ class MainWindow(QMainWindow):
         )
         self._sync_btn.setMenu(sync_menu)
 
-        profiles_btn = QPushButton("Profiles…")
+        profiles_btn = QPushButton("SFTP profiles…")
         profiles_btn.clicked.connect(self._edit_profiles)
         self._compare_btn = QPushButton("Compare")
         self._compare_btn.setShortcut("F6")
@@ -367,7 +368,7 @@ class MainWindow(QMainWindow):
         self._cancel_btn.setToolTip("Cancel the running comparison (Esc)")
         self._cancel_btn.clicked.connect(self._cancel)
 
-        self._folder_view = FolderCompareView()
+        self._folder_view = FolderCompareView(sync_button=self._sync_btn)
         self._folder_view.open_diff_requested.connect(self._open_diff)
         self._folder_view.ops_requested.connect(self._enqueue_ops)
         self._folder_view.copy_paths_requested.connect(self._copy_paths)
@@ -377,28 +378,46 @@ class MainWindow(QMainWindow):
         sides_row.addWidget(self._left_picker)
         sides_row.addWidget(self._right_picker)
 
+        criteria = QWidget()
+        criteria_layout = QGridLayout(criteria)
+        criteria_layout.setContentsMargins(0, 0, 0, 0)
+        criteria_layout.addWidget(self._size_check, 0, 0)
+        criteria_layout.addWidget(self._mtime_check, 0, 1)
+        self._tolerance.setPrefix("Tolerance ")
+        criteria_layout.addWidget(self._tolerance, 0, 2)
+        criteria_layout.addWidget(self._clock_check, 0, 3)
+        criteria_layout.addWidget(self._case_check, 1, 0)
+        criteria_layout.addWidget(self._content_combo, 1, 1)
+        criteria_layout.addWidget(self._skip_equal_check, 1, 2, 1, 2)
+        criteria_layout.setColumnStretch(4, 1)
+        criteria.hide()
+
+        options_btn = QToolButton()
+        options_btn.setText("Comparison options")
+        options_btn.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        options_btn.setArrowType(Qt.ArrowType.RightArrow)
+        options_btn.setCheckable(True)
+        options_btn.toggled.connect(criteria.setVisible)
+        options_btn.toggled.connect(
+            lambda expanded: options_btn.setArrowType(
+                Qt.ArrowType.DownArrow if expanded else Qt.ArrowType.RightArrow
+            )
+        )
+
         options_row = QHBoxLayout()
-        for widget in (
-            self._size_check,
-            self._mtime_check,
-            self._tolerance,
-            self._content_combo,
-            self._skip_equal_check,
-            self._case_check,
-            self._clock_check,
-        ):
-            options_row.addWidget(widget)
-        options_row.addWidget(self._filters_btn)
-        options_row.addStretch(1)
-        options_row.addWidget(self._sync_btn)
-        options_row.addWidget(profiles_btn)
         options_row.addWidget(self._compare_btn)
         options_row.addWidget(self._cancel_btn)
+        options_row.addSpacing(8)
+        options_row.addWidget(options_btn)
+        options_row.addWidget(self._filters_btn)
+        options_row.addStretch(1)
+        options_row.addWidget(profiles_btn)
 
         folders_tab = QWidget()
         folders_layout = QVBoxLayout(folders_tab)
         folders_layout.addLayout(sides_row)
         folders_layout.addLayout(options_row)
+        folders_layout.addWidget(criteria)
         folders_layout.addWidget(self._folder_view, 1)
 
         self._tabs = QTabWidget()

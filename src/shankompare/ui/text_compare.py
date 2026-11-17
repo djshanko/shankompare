@@ -43,6 +43,7 @@ from shankompare.compare.text import intraline_spans, split_lines
 from .panes import (
     DiffPane,
     current_line_selection,
+    file_pane,
     line_selection,
     link_scrollbars,
     span_selection,
@@ -96,8 +97,8 @@ class TextCompareView(QWidget):
             "Unchanged lines to keep around each difference (only differences mode)"
         )
         self._context.setEnabled(False)
-        copy_rtl_btn = QPushButton("◀ Copy section")
-        copy_ltr_btn = QPushButton("Copy section ▶")
+        copy_rtl_btn = QPushButton("Copy to left")
+        copy_ltr_btn = QPushButton("Copy to right")
         copy_rtl_btn.setShortcut("Alt+Left")
         copy_ltr_btn.setShortcut("Alt+Right")
         copy_rtl_btn.setToolTip("Copy the difference under the cursor to the left (Alt+←)")
@@ -119,8 +120,8 @@ class TextCompareView(QWidget):
         refresh_btn = QPushButton("Refresh")
         refresh_btn.setShortcut("F5")
         refresh_btn.setToolTip("Reload both files from disk / server (F5)")
-        prev_btn = QPushButton("◀ Prev")
-        next_btn = QPushButton("Next ▶")
+        prev_btn = QPushButton("◀ Prev diff")
+        next_btn = QPushButton("Next diff ▶")
         prev_btn.setShortcut("F7")
         next_btn.setShortcut("F8")
         prev_btn.setToolTip("Jump to the previous difference (F7)")
@@ -157,41 +158,40 @@ class TextCompareView(QWidget):
         save_shortcut.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
         save_shortcut.activated.connect(self._save_focused)
 
-        titles = QHBoxLayout()
-        titles.addWidget(self._left_info, 1)
-        titles.addWidget(self._right_info, 1)
-
         controls = QHBoxLayout()
-        for widget in (
-            self._edit_check,
-            self._ignore_ws,
-            self._only_diff,
-            self._context,
-            self._wrap,
-        ):
-            controls.addWidget(widget)
-        controls.addWidget(copy_rtl_btn)
-        controls.addWidget(copy_ltr_btn)
-        controls.addWidget(self._undo_btn)
-        controls.addWidget(self._redo_btn)
-        controls.addWidget(self._save_left)
-        controls.addWidget(self._save_right)
         controls.addWidget(refresh_btn)
-        controls.addStretch(1)
-        controls.addWidget(self._status)
+        controls.addSpacing(8)
+        controls.addWidget(self._only_diff)
+        controls.addWidget(self._context)
+        controls.addWidget(self._ignore_ws)
+        controls.addWidget(self._wrap)
         controls.addStretch(1)
         controls.addWidget(prev_btn)
         controls.addWidget(next_btn)
 
         splitter = QSplitter(Qt.Orientation.Horizontal)
-        splitter.addWidget(self._left_pane)
-        splitter.addWidget(self._right_pane)
+        splitter.addWidget(
+            file_pane(self._left_info, self._left_pane, copy_rtl_btn, self._save_left)
+        )
+        splitter.addWidget(
+            file_pane(self._right_info, self._right_pane, copy_ltr_btn, self._save_right)
+        )
         splitter.setChildrenCollapsible(False)
+        splitter.setStretchFactor(0, 1)
+        splitter.setStretchFactor(1, 1)
+
+        footer = QHBoxLayout()
+        footer.addWidget(self._edit_check)
+        footer.addWidget(self._undo_btn)
+        footer.addWidget(self._redo_btn)
+        self._status.setWordWrap(True)
+        self._status.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        footer.addWidget(self._status, 1)
 
         layout = QVBoxLayout(self)
-        layout.addLayout(titles)
         layout.addLayout(controls)
         layout.addWidget(splitter, 1)
+        layout.addLayout(footer)
 
     # --- data ------------------------------------------------------------------
 
@@ -199,7 +199,9 @@ class TextCompareView(QWidget):
         self._left_data = left
         self._right_data = right
         self._left_info.setText(f"{self._left_title}   [{left.encoding} · {left.eol}]")
+        self._left_info.setToolTip(self._left_info.text())
         self._right_info.setText(f"{self._right_title}   [{right.encoding} · {right.eol}]")
+        self._right_info.setToolTip(self._right_info.text())
         self._set_dirty("left", False)
         self._set_dirty("right", False)
         self._recompute()

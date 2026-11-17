@@ -9,12 +9,12 @@ shankompare compares folders and files side by side — between local disks, SFT
    - an **SFTP profile** — select it in the dropdown; the path field holds the remote folder (click **…** to browse the server);
    - an **archive file** — a path (local or remote) ending in `.zip`, `.tar`, `.tar.gz/.tgz`, `.tar.bz2` or `.tar.xz` opens read-only as if it were a folder. Tip: archive timestamps are often imprecise (zip stores no time zone), so when comparing an archive against a folder, disable *Modified time* or enable a *Content* check for accurate results.
    - the **…** browse button (local and remote) lets you pick either a folder or a supported archive file — no need to type the archive path by hand.
-2. Choose comparison criteria (see §3) and click **Compare**.
+2. Click **Compare** to use the current criteria, or expand **Comparison options** to change them first (see §3).
 3. Results stream into the tree as folders are scanned. Colors: **red** = different, **blue** = only on the left, **green** = only on the right, **orange** = not compared (see the tooltip for the reason).
 
 ## 2. SFTP profiles
 
-**Profiles…** opens the profile manager. A profile stores host, port, username, authentication (password or private-key file), and an initial remote path. Passwords and key passphrases are kept in the operating system's credential store (Windows Credential Manager / GNOME Keyring) — never in files. If a stored password stops working, shankompare drops it and asks again.
+**SFTP profiles…** opens the profile manager. A profile stores host, port, username, authentication (password or private-key file), and an initial remote path. Passwords and key passphrases are kept in the operating system's credential store (Windows Credential Manager / GNOME Keyring) — never in files. If a stored password stops working, shankompare drops it and asks again.
 
 ## 3. Comparison criteria and filters
 
@@ -41,7 +41,7 @@ Filtered-out entries are invisible to the comparison and to sync. A ● on the b
 - **Show** filters the tree by result category. Click it and tick any combination of **Unchanged**, **Modified**, **Left orphans** and **Right orphans** — the button text summarizes what is showing. Two presets at the bottom of the menu set the common cases: **All** and **Differences only**. A folder stays visible whenever any file inside it matches, and files still being compared always show, so nothing blinks out of the tree mid-scan.
 - **Select** carries the same options as **Show**, but instead of hiding rows it highlights them: pick a status (or **All** / **Differences only**) to select every visible file of that kind, then run a copy, delete, or timestamp operation on the lot. Folders are skipped so the operation applies to individual files predictably.
 - **Refresh** re-scans the sides but only re-reads content for files whose size or modified time changed since the last comparison — much faster than a full **Compare** on large or remote trees. File operations (copy/delete/…) use this same fast refresh when the queue finishes, so only the files they touched are re-checked. With **Skip content if size+time match** unchecked, Refresh re-reads every pair instead: that setting means size and modified time prove nothing, which is exactly what the shortcut would rely on.
-- **Expand all / Collapse all** open or close every folder in the tree.
+- Open **Tree** and choose **Expand all** or **Collapse all**.
 - **Prev/Next diff** jump between differing files.
 - **Double-click** a file pair to open it in a compare tab — text or hex is chosen automatically. Right-click → *Compare as text* / *Compare as hex* to force one.
 - A file that exists on **only one side** opens the same way (double-click, Enter, or right-click → *Open as text* / *Open as hex*). The side it is missing from shows as an empty pane, labelled *(missing)*, so you can read the content and, in Edit mode, save it across to create the file.
@@ -66,7 +66,7 @@ Side-by-side view with changed lines shaded and the changed characters within th
 - **Only differences** hides unchanged regions (adjustable context).
 - **Wrap** (Ctrl+Shift+W) wraps long lines to the pane width so you can read them without scrolling sideways. Off by default, since a wrapped line takes extra rows and can nudge the two panes out of vertical alignment.
 - **Ignore whitespace** ignores leading/trailing whitespace when matching lines.
-- **Copy section ◀ / ▶** copies the difference under the cursor to the other side.
+- **Copy to left** and **Copy to right** copy the current difference into the pane beneath the button. Each pane has its own Save button.
 - **Edit** makes both panes editable; the comparison re-runs as you type. **Save left/right** writes back preserving the original encoding, BOM, and line endings. **Undo/Redo** (Ctrl+Z / Ctrl+Y) act on the focused pane.
 - **Refresh** reloads both files. While a pane has unsaved edits, the tab title shows a leading `*`, and closing or refreshing the tab asks whether to save or discard.
 
