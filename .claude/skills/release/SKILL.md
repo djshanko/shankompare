@@ -27,7 +27,7 @@ The Help menu renders these files directly (`main_window.py` → `_show_doc`):
 
 - `docs/ROADMAP.md` — check off completed milestone items.
 - `docs/REQUIREMENTS.md` — retag delivered items from [future] to [v1] where applicable.
-- `CLAUDE.md` — update the "Current status" line.
+- `AGENTS.md` — update the "Current status" line.
 
 ## Verify, then package
 

@@ -61,9 +61,10 @@ pyinstaller packaging/shankompare.spec --noconfirm
 
 The result is one self-contained executable: `dist/shankompare.exe` (Windows) or `dist/shankompare` (Ubuntu). Copy that single file anywhere — it has no sidecar folders. First launch takes a few extra seconds while the bundle unpacks itself to a temp directory.
 
-## Working on this repo with Claude Code
+## Working on this repo with Codex or Claude Code
 
-- `CLAUDE.md` at the repo root is loaded automatically every session — keep commands and conventions there up to date as they change.
-- For a new milestone or any multi-file feature, start in **plan mode** (Shift+Tab or `--permission-mode plan`) so the approach is agreed before code is written.
+- Open the repository root as your workspace. Codex reads `AGENTS.md` directly, and Claude Code imports it through `CLAUDE.md`. Keep shared commands, conventions, and release status in `AGENTS.md`.
+- Codex discovers project skills in `.agents/skills/`. Claude Code uses `.claude/skills/`. When editing a skill, update both copies.
+- For a new milestone or any multi-file feature, start in **plan mode** (in Claude Code, Shift+Tab or `--permission-mode plan`) so the approach is agreed before code is written.
 - Commit early and often; Claude Code's review tooling (`/code-review`) and checkpoints work off git.
-- After a feature lands, ask Claude to update the relevant docs (REQUIREMENTS tags, ROADMAP checkmarks) in the same session.
+- After a feature lands, update the relevant docs (REQUIREMENTS tags, ROADMAP checkmarks) in the same session.
