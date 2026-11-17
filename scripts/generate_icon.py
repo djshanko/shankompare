@@ -27,29 +27,35 @@ ARROW_FILL = QColor("#ffffff")
 ARROW_OUTLINE = QColor(0, 0, 0, 90)
 
 
-def _double_arrow_path(cx: float, cy: float, size: float) -> QPainterPath:
-    half_len = size * 0.30
-    head_len = size * 0.11
-    head_half_w = size * 0.085
-    shaft_half_t = size * 0.045
-
-    points = [
-        (cx - half_len, cy),
-        (cx - half_len + head_len, cy - head_half_w),
-        (cx - half_len + head_len, cy - shaft_half_t),
-        (cx + half_len - head_len, cy - shaft_half_t),
-        (cx + half_len - head_len, cy - head_half_w),
-        (cx + half_len, cy),
-        (cx + half_len - head_len, cy + head_half_w),
-        (cx + half_len - head_len, cy + shaft_half_t),
-        (cx - half_len + head_len, cy + shaft_half_t),
-        (cx - half_len + head_len, cy + head_half_w),
-    ]
+def _s_path(cx: float, cy: float, size: float) -> QPainterPath:
+    # A thick, continuous S with broad opposing curves that stays readable
+    # at 16 px without decorative marks crossing the letter.
     path = QPainterPath()
-    path.moveTo(*points[0])
-    for x, y in points[1:]:
-        path.lineTo(x, y)
-    path.closeSubpath()
+    path.moveTo(cx + size * 0.27, cy - size * 0.23)
+    path.cubicTo(
+        cx - size * 0.08,
+        cy - size * 0.23,
+        cx - size * 0.29,
+        cy - size * 0.16,
+        cx - size * 0.29,
+        cy - size * 0.02,
+    )
+    path.cubicTo(
+        cx - size * 0.29,
+        cy + size * 0.11,
+        cx + size * 0.29,
+        cy - size * 0.10,
+        cx + size * 0.29,
+        cy + size * 0.02,
+    )
+    path.cubicTo(
+        cx + size * 0.29,
+        cy + size * 0.16,
+        cx + size * 0.08,
+        cy + size * 0.23,
+        cx - size * 0.27,
+        cy + size * 0.23,
+    )
     return path
 
 
@@ -70,9 +76,28 @@ def render(size: int) -> QImage:
     painter.fillRect(QRectF(size / 2, 0, size / 2, size), RIGHT_COLOR)
     painter.setClipping(False)
 
-    painter.setPen(QPen(ARROW_OUTLINE, max(1.0, size * 0.012)))
-    painter.setBrush(ARROW_FILL)
-    painter.drawPath(_double_arrow_path(size / 2, size / 2, size))
+    s_path = _s_path(size / 2, size / 2, size)
+    painter.setBrush(Qt.BrushStyle.NoBrush)
+    painter.setPen(
+        QPen(
+            ARROW_OUTLINE,
+            max(2.0, size * 0.145),
+            Qt.PenStyle.SolidLine,
+            Qt.PenCapStyle.RoundCap,
+            Qt.PenJoinStyle.RoundJoin,
+        )
+    )
+    painter.drawPath(s_path)
+    painter.setPen(
+        QPen(
+            ARROW_FILL,
+            max(1.0, size * 0.105),
+            Qt.PenStyle.SolidLine,
+            Qt.PenCapStyle.RoundCap,
+            Qt.PenJoinStyle.RoundJoin,
+        )
+    )
+    painter.drawPath(s_path)
 
     painter.end()
     return image
