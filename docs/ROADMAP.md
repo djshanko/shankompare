@@ -94,6 +94,11 @@ No new features; the outcome of a full code and repository review:
 - Icons and the in-app manual/release notes ship inside the package, so an ordinary `pip install` finds them.
 - CI runs format, lint and the test suite on Windows *and* Ubuntu on every push.
 
+## 0.3.7 — Comparison controls and app icon ✅ (done 2026-11-18)
+
+- Reorganized folder, text, and hex comparison controls.
+- Updated the application icon and fixed the opening scroll position of Help documents.
+
 ## M5+ — Backlog (future)
 
 Ordered by expected value, not committed:

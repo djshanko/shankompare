@@ -1,4 +1,4 @@
-# shankompare
+# <img src="src/shankompare/resources/icons/shankompare.svg" width="32" height="32" alt=""> shankompare
 
 [![CI](https://github.com/djshanko/shankompare/actions/workflows/ci.yml/badge.svg)](https://github.com/djshanko/shankompare/actions/workflows/ci.yml)
 
@@ -8,7 +8,7 @@ Built as a personal, trimmed-down alternative to Beyond Compare 5: instead of re
 
 ## Features
 
-### Current (v0.3.6)
+### Current (v0.3.7)
 
 - **Folder compare** — live-streaming side-by-side tree of two folders (local ↔ local, local ↔ SFTP, SFTP ↔ SFTP) with color-highlighted differences, a multi-select display filter, select-by-status for batch operations, next/previous-difference navigation, expand/collapse all, and a fast Refresh that only re-reads files whose size or modified time changed
 - **SFTP support** — named connection profiles, password and private-key authentication, credentials in the OS keyring, remote folder browser, automatic re-prompt on auth failure, and an opt-in remote-clock-offset correction for servers whose clock skews modified times

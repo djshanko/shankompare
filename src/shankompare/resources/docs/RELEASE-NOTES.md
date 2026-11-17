@@ -1,9 +1,12 @@
 # shankompare — Release Notes
 
-## Unreleased
+## 0.3.7 — 2026-11-18
+
+- The app icon now shows a stylized S across blue and green panes.
 
 - Folder comparison settings now expand below the path pickers. The results toolbar includes Sync and a Tree menu for expanding and collapsing folders.
 - Text comparisons place copy and save controls above their destination file. Text and hex tabs share the same positions for Refresh and difference navigation.
+- Help documents now open at the top.
 
 ## 0.3.6 — 2026-08-10
 
