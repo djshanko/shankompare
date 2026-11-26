@@ -7,7 +7,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import pytest
 from PySide6.QtCore import QModelIndex
-from PySide6.QtWidgets import QApplication, QDialog
+from PySide6.QtWidgets import QDialog
 
 from shankompare.compare import CompareOptions, Status, decode_bytes
 from shankompare.ui.folder_model import FILTERABLE_STATUSES
@@ -15,11 +15,6 @@ from shankompare.ui.folder_view import FolderCompareView
 from shankompare.ui.main_window import MainWindow
 from shankompare.ui.text_compare import TextCompareView
 from shankompare.ui.worker import CompareWorker, LocalSide
-
-
-@pytest.fixture(scope="module")
-def app():
-    return QApplication.instance() or QApplication([])
 
 
 @pytest.fixture

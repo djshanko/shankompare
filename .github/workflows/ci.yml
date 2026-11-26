@@ -44,4 +44,7 @@ jobs:
         run: ruff check .
 
       - name: Test
+        env:
+          # Keep fault reporting active through interpreter shutdown.
+          PYTHONFAULTHANDLER: "1"
         run: pytest -q

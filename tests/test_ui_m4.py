@@ -7,16 +7,10 @@ import zipfile
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import pytest
-from PySide6.QtWidgets import QApplication
 
 from shankompare.compare import CompareOptions, Status
 from shankompare.ui.hex_compare import HexCompareView
 from shankompare.ui.worker import CompareWorker, DiffLoadWorker, LocalSide
-
-
-@pytest.fixture(scope="module")
-def app():
-    return QApplication.instance() or QApplication([])
 
 
 def _run_diff_load(left_dir, right_dir, name, mode="auto"):

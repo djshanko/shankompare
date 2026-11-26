@@ -9,17 +9,12 @@ import os
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import pytest
-from PySide6.QtWidgets import QApplication, QMessageBox
+from PySide6.QtWidgets import QMessageBox
 
 from shankompare.sessions import ConnectionProfile
 from shankompare.ui import main_window as mw
 from shankompare.ui.main_window import MainWindow
 from shankompare.ui.worker import LocalSide, SftpSide
-
-
-@pytest.fixture(scope="module")
-def app():
-    return QApplication.instance() or QApplication([])
 
 
 @pytest.fixture

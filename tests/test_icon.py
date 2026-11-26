@@ -8,15 +8,9 @@ from pathlib import Path
 
 import pytest
 from PySide6.QtGui import QImage
-from PySide6.QtWidgets import QApplication
 
 from shankompare.ui.app import _ICON_SIZES, _load_app_icon
 from shankompare.ui.resources import doc_path, icon_path
-
-
-@pytest.fixture(scope="module")
-def app():
-    return QApplication.instance() or QApplication([])
 
 
 @pytest.mark.parametrize("size", (16, 24, 32, 48, 64, 128, 256))

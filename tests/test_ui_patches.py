@@ -6,9 +6,6 @@ from datetime import UTC, datetime
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-import pytest
-from PySide6.QtWidgets import QApplication
-
 from shankompare.compare import NodeResult, Status, decode_bytes
 from shankompare.ui.folder_view import FolderCompareView
 from shankompare.ui.panes import DiffPane
@@ -16,11 +13,6 @@ from shankompare.ui.text_compare import TextCompareView
 from shankompare.vfs import EntryInfo
 
 STAMP = datetime(2026, 1, 1, 12, 0, 0, tzinfo=UTC)
-
-
-@pytest.fixture(scope="module")
-def app():
-    return QApplication.instance() or QApplication([])
 
 
 def _dir(name: str) -> EntryInfo:
